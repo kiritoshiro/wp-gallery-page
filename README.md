@@ -2,7 +2,7 @@
 
 WordPress plugin for a gallery of selected pages: one big featured page with a side panel (YouTube playlist on top, latest posts below), then the other pages in a grid. Put the shortcode `[page_gallery]` on any page.
 
-Requires WordPress 6.4+ and PHP 7.4+. Lithuanian translation included (WordPress 6.5+).
+Requires WordPress 6.4+ and PHP 8.4+. Lithuanian translation included (WordPress 6.5+).
 
 ## Settings
 
