@@ -17,13 +17,13 @@ Its final job, **All security checks passed**, fails if any check failed, was ca
 - **CodeQL** (`codeql.yml`): JavaScript, on the public repository.
 - **WordPress** (`wordpress-checks.yml`):
   - WordPress Plugin Check: general, security, performance and accessibility. The `plugin_repo` category is left out, because the plugin is self-hosted.
-  - WordPress Playground smoke test on PHP 7.4 and 8.4. It creates pages (one draft), posts and settings, then checks the gallery output: the video panel comes before the latest posts, the chosen featured page, the grid order, no draft, the custom image, the "No image" box, `show_yt="0"` and the Lithuanian translation. It then loads the gallery page and every wp-admin menu page. A PHP error, warning, notice or deprecation from this plugin fails it.
+  - WordPress Playground smoke test on PHP 8.4. It creates pages (one draft), posts and settings, then checks the gallery output: the video panel comes before the latest posts, the chosen featured page, the grid order, no draft, the custom image, the "No image" box, `show_yt="0"` and the Lithuanian translation. It then loads the gallery page and every wp-admin menu page. A PHP error, warning, notice or deprecation from this plugin fails it.
 
 The settings form posts to `options.php` (Settings API: nonce and `manage_options` checked by WordPress), so the plugin has no `admin_post_*`/AJAX handlers of its own.
 
 ## CI
 
-`ci.yml` runs PHP lint, `tests/run.php` and the JavaScript syntax check on PHP 7.4 and 8.4, and builds a trial release ZIP. The ZIP build needs Node 24 and `npm ci --ignore-scripts`: it minifies the packaged scripts and styles with SWC and lightningcss, and fails if that fails.
+`ci.yml` runs PHP lint, `tests/run.php` and the JavaScript syntax check on PHP 8.4, and builds a trial release ZIP. The ZIP build needs Node 24 and `npm ci --ignore-scripts`: it minifies the packaged scripts and styles with SWC and lightningcss, and fails if that fails.
 
 `tests/run.php` covers settings sanitizing (limits, ordered IDs, images only for listed pages and only http(s), playlist from a pasted link, headings), reading 2.x settings, the Lithuanian strings and the updater (foreign host, prerelease, wrong asset, tampered download).
 
